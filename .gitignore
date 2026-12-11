@@ -10,3 +10,6 @@ __pycache__/
 *.bak
 .DS_Store
 Thumbs.db
+
+# LaTeX build tools
+*.exe
