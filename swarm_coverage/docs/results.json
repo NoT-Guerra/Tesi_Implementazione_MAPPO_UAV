@@ -1,0 +1,134 @@
+{
+  "episodes": 100,
+  "env": {
+    "grid_size": 20,
+    "n_drones": 4,
+    "max_steps": 100,
+    "view_radius": 4,
+    "sensor_radius": 1,
+    "n_obstacles": 5,
+    "obstacle_max_size": 3,
+    "coarse_cells": 5,
+    "collision_penalty": 0.1,
+    "step_penalty": 0.01,
+    "coverage_reward": 10.0
+  },
+  "results": {
+    "MAPPO (ours)": {
+      "final_coverage_pct": 100.0,
+      "completed_pct": 99.0,
+      "steps_to_90_mean": 34.75,
+      "steps_to_90_std": 3.72,
+      "steps_to_100_mean_completed": 55.81,
+      "collisions_mean": 0.04
+    },
+    "Greedy frontier": {
+      "final_coverage_pct": 99.65,
+      "completed_pct": 96.0,
+      "steps_to_90_mean": 43.55,
+      "steps_to_90_std": 8.18,
+      "steps_to_100_mean_completed": 65.49,
+      "collisions_mean": 10.16
+    },
+    "Random walk": {
+      "final_coverage_pct": 31.39,
+      "completed_pct": 0.0,
+      "steps_to_90_mean": 100.0,
+      "steps_to_90_std": 0.0,
+      "steps_to_100_mean_completed": null,
+      "collisions_mean": 15.51
+    }
+  },
+  "fleet_size": {
+    "2": {
+      "mappo": {
+        "final_coverage_pct": 99.47,
+        "completed_pct": 58.0,
+        "steps_to_90_mean": 66.38,
+        "steps_to_90_std": 7.01,
+        "steps_to_100_mean_completed": 89.66,
+        "collisions_mean": 0.0
+      },
+      "greedy": {
+        "final_coverage_pct": 97.91,
+        "completed_pct": 8.0,
+        "steps_to_90_mean": 77.98,
+        "steps_to_90_std": 8.4,
+        "steps_to_100_mean_completed": 96.75,
+        "collisions_mean": 0.28
+      }
+    },
+    "3": {
+      "mappo": {
+        "final_coverage_pct": 99.96,
+        "completed_pct": 96.0,
+        "steps_to_90_mean": 44.7,
+        "steps_to_90_std": 4.71,
+        "steps_to_100_mean_completed": 69.96,
+        "collisions_mean": 1.72
+      },
+      "greedy": {
+        "final_coverage_pct": 99.91,
+        "completed_pct": 90.0,
+        "steps_to_90_mean": 55.68,
+        "steps_to_90_std": 8.73,
+        "steps_to_100_mean_completed": 81.38,
+        "collisions_mean": 5.3
+      }
+    },
+    "4": {
+      "mappo": {
+        "final_coverage_pct": 100.0,
+        "completed_pct": 100.0,
+        "steps_to_90_mean": 34.66,
+        "steps_to_90_std": 2.61,
+        "steps_to_100_mean_completed": 55.02,
+        "collisions_mean": 0.12
+      },
+      "greedy": {
+        "final_coverage_pct": 99.99,
+        "completed_pct": 98.0,
+        "steps_to_90_mean": 43.78,
+        "steps_to_90_std": 6.98,
+        "steps_to_100_mean_completed": 64.43,
+        "collisions_mean": 12.02
+      }
+    },
+    "5": {
+      "mappo": {
+        "final_coverage_pct": 100.0,
+        "completed_pct": 100.0,
+        "steps_to_90_mean": 29.78,
+        "steps_to_90_std": 2.04,
+        "steps_to_100_mean_completed": 46.08,
+        "collisions_mean": 0.0
+      },
+      "greedy": {
+        "final_coverage_pct": 99.99,
+        "completed_pct": 98.0,
+        "steps_to_90_mean": 36.36,
+        "steps_to_90_std": 6.07,
+        "steps_to_100_mean_completed": 56.14,
+        "collisions_mean": 13.84
+      }
+    },
+    "6": {
+      "mappo": {
+        "final_coverage_pct": 100.0,
+        "completed_pct": 100.0,
+        "steps_to_90_mean": 27.8,
+        "steps_to_90_std": 1.84,
+        "steps_to_100_mean_completed": 41.56,
+        "collisions_mean": 0.46
+      },
+      "greedy": {
+        "final_coverage_pct": 100.0,
+        "completed_pct": 100.0,
+        "steps_to_90_mean": 34.36,
+        "steps_to_90_std": 8.85,
+        "steps_to_100_mean_completed": 51.38,
+        "collisions_mean": 22.8
+      }
+    }
+  }
+}
