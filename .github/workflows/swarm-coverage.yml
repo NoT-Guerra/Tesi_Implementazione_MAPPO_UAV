@@ -1,0 +1,55 @@
+name: Swarm coverage (MARL + ROS 2)
+
+on:
+  push:
+    paths: ["swarm_coverage/**", ".github/workflows/swarm-coverage.yml"]
+  pull_request:
+    paths: ["swarm_coverage/**", ".github/workflows/swarm-coverage.yml"]
+
+defaults:
+  run:
+    working-directory: swarm_coverage
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python (lint + tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: swarm_coverage/pyproject.toml
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[train,dev]"
+      - name: Lint
+        run: |
+          ruff check src tests ros2_ws/src/swarm_sim
+          ruff format --check src tests ros2_ws/src/swarm_sim
+      - name: Tests
+        run: pytest -q
+
+  ros2:
+    name: ROS 2 (C++ build, gtest, end-to-end simulation)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run C++ unit tests
+        run: docker build -f docker/Dockerfile --target test -t marl-drone-swarm:test .
+      - name: Run the swarm with docker compose
+        run: |
+          docker compose up --build --abort-on-container-exit --exit-code-from sim
+          cat output/episode_00.json
+          python3 -c "import json,sys; r=json.load(open('output/episode_00.json')); sys.exit(0 if r['coverage_pct']>=90 else 1)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulation-output
+          path: swarm_coverage/output/

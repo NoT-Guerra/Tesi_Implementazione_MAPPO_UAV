@@ -1,0 +1,45 @@
+# One container for the simulator and one per drone: the drones talk to the
+# simulator only through ROS 2 topics, like separate vehicles would.
+#   docker compose up --build   -> runs one episode, writes output/episode_00.{gif,json}
+# The drone controllers exit on their own once the simulator stops.
+x-drone: &drone
+  image: marl-drone-swarm:latest
+  depends_on: [sim]
+  init: true
+  environment:
+    - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}
+  networks: [swarm]
+
+services:
+  sim:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: runtime
+    image: marl-drone-swarm:latest
+    init: true
+    command: >
+      ros2 run swarm_sim sim_node --ros-args
+      -p n_drones:=4 -p episodes:=${EPISODES:-1} -p output_dir:=/ws/output
+    environment:
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}
+    volumes:
+      - ./output:/ws/output
+    networks: [swarm]
+
+  drone_0:
+    <<: *drone
+    command: ros2 run swarm_control drone_controller --ros-args -p drone_id:=0 -p model_path:=/ws/models/actor_mlp.txt
+  drone_1:
+    <<: *drone
+    command: ros2 run swarm_control drone_controller --ros-args -p drone_id:=1 -p model_path:=/ws/models/actor_mlp.txt
+  drone_2:
+    <<: *drone
+    command: ros2 run swarm_control drone_controller --ros-args -p drone_id:=2 -p model_path:=/ws/models/actor_mlp.txt
+  drone_3:
+    <<: *drone
+    command: ros2 run swarm_control drone_controller --ros-args -p drone_id:=3 -p model_path:=/ws/models/actor_mlp.txt
+
+networks:
+  swarm:
+    driver: bridge
